@@ -11,6 +11,7 @@ const QuienesSomos = lazy(() => import("./routes/quienes-somos"));
 const Normatividad = lazy(() => import("./routes/normatividad"));
 const InformacionFinanciera = lazy(() => import("./routes/informacion-financiera"));
 const Convocatorias = lazy(() => import("./routes/convocatorias"));
+const ContingenciaHidrica = lazy(() => import("./routes/contingencia-hidrica"));
 const Regularizate2026 = lazy(() => import("./routes/regularizate_2026"));
 const RegularizacionDomestica = lazy(() => import("./routes/regularizacion-domestica"));
 const Regularizacion2026 = lazy(() => import("./routes/regularizacion_2026"));
@@ -45,6 +46,7 @@ export const router = createBrowserRouter([
           { path: "comite_de_etica", element: <Navigate to="/comites/etica" replace /> },
           { path: "tramites/constancia-no-adeudo", element: <ConstanciaNoAdeudo /> },
           { path: "tramites/constancia-predio-no-registrado", element: <ConstanciaPredioNoRegistrado /> },
+          { path: "contingencia-hidrica", element: <ContingenciaHidrica /> },
           { path: "regularizate_2026", element: <Regularizate2026 /> },
           { path: "regularizacion_domestica", element: <RegularizacionDomestica /> },
           { path: "regularizacion_2026", element: <Regularizacion2026 /> },

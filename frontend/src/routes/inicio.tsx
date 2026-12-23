@@ -20,10 +20,13 @@ import { useDocumentMeta } from "../hooks/useDocumentMeta";
 import { seoMetadata } from "../config/seo-metadata";
 import { TRAMITES_INICIO } from "../config/tramites";
 import TarjetaTramite from "../components/tramites/TarjetaTramite";
+import AvisoContingencia from "../components/contingencia/AvisoContingencia";
+import { useConfigSitio } from "../config/useConfigSitio";
 
 
 export default function Inicio() {
   useDocumentMeta(seoMetadata.inicio);
+  const { avisoContingencia } = useConfigSitio();
   const theme = useTheme();
   const isDesktop = useMediaQuery(theme.breakpoints.up("md"));
 
@@ -74,6 +77,8 @@ export default function Inicio() {
           marginTop: { xs: "40px", md: "80px" },
         }}
       >
+        {avisoContingencia && <AvisoContingencia />}
+
         {/* Hero logos */}
         <Box
           sx={{

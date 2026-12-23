@@ -51,6 +51,10 @@ export const seoMetadata = {
     title: 'Constancia de Predio No Registrado | SOAPAP',
     description: `Requisitos, costo (${textoCosto(CONSTANCIA_PREDIO_NO_REGISTRADO)}), formas de pago, horario y lugar de atención para tramitar la Constancia de Predio No Registrado del SOAPAP.`,
   },
+  contingenciaHidrica: {
+    title: 'Contingencia hídrica | SOAPAP',
+    description: 'Consulta si tu colonia tiene ajustes en el servicio de agua, cómo solicitar una pipa por WhatsApp y las acciones del plan de contingencia del SOAPAP.',
+  },
   regularizate2026: {
     title: 'Regularízate 2026 | SOAPAP',
     description: 'Programa Regularízate 2026: requisitos, beneficios y proceso para regularizar tu servicio de agua con el SOAPAP.',

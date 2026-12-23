@@ -3,15 +3,19 @@ import { Box } from '@mui/material';
 import { useOutlet, useLocation } from 'react-router';
 import SkipLink from '../components/accesibilidad/SkipLink';
 import Navbar from '../components/navbar/navbar';
+import FranjaContingencia from '../components/contingencia/FranjaContingencia';
 import Footer from '../components/footer';
 import RouteLoadingFallback from '../components/RouteLoadingFallback';
 import { motion, AnimatePresence } from "motion/react";
+import { llevaFranja } from '../config/contingencia/enlaces';
+import { useConfigSitio } from '../config/useConfigSitio';
 import { contenedorSitioSx } from '../theme/institutional-flat-system';
 
 export default function LayoutPublico() {
   const location = useLocation();
   const { pathname } = location;
   const outlet = useOutlet();
+  const { avisoContingencia } = useConfigSitio();
 
   const mainRef = useRef<HTMLElement>(null);
   const rutaAnterior = useRef(pathname);
@@ -29,6 +33,7 @@ export default function LayoutPublico() {
     <Box sx={{ display: 'flex', flexDirection: 'column', minHeight: '100vh' }}>
       <SkipLink />
       <Navbar />
+      {avisoContingencia && llevaFranja(pathname) && <FranjaContingencia />}
       <Box
         component="main"
         id="contenido-principal"
