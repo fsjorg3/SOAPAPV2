@@ -11,6 +11,7 @@ import { CONTINGENCIA, pastillaTituloSx } from './estilo';
 
 const FOTOS: Record<FotoEntrega, string> = { cholula, hospitalSur, laMargarita, mateoRegil, rafaelSerrano };
 
+// Fuera de la página de momento: se conserva para volver a colocarla en routes/contingencia-hidrica.tsx.
 export default function RutaPipas() {
   return (
     <Box component="section" aria-labelledby="ruta-titulo">

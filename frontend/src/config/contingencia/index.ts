@@ -57,18 +57,18 @@ export const DIAGRAMA: Record<'pozos' | 'ceden' | 'red' | 'directas' | 'pipas' |
     lineas: ['Dejaron de aportar unos **300 litros por segundo**'],
   },
   ceden: {
-    estado: 'Ceden agua',
+    estado: '',
     titulo: 'Colonias del norte, centro y oriente',
     lineas: ['Aportan el **25\u00a0%** de su volumen', `**${COLONIAS_CON_AJUSTE.length} colonias** con ajustes en su servicio`],
   },
-  red: { titulo: 'Sistema Acuaférico', lineas: ['Red interconectada que transfiere **100,280 m³ por semana**'] },
+  red: { titulo: 'Sistema Acuaférico', lineas: ['Red de infraestructura hídrica interconectada'] },
   directas: {
-    estado: 'Reciben agua',
+    estado: '',
     titulo: `${COLONIAS_DIRECTAS.length} colonias con afectación directa`,
     lineas: [`**${FAMILIAS_DIRECTAS.toLocaleString('es-MX')} familias**`, 'Meta: restablecer el **50\u00a0%** de su volumen habitual'],
   },
-  pipas: { estado: 'Por pipa', titulo: '20 carros tanque', lineas: ['**1,320 m³ diarios** en 132 viajes'] },
-  esenciales: { estado: 'Reciben agua', titulo: 'Servicios esenciales', lineas: ['**8 hospitales**, el CERESO y el Poder Judicial'] },
+  pipas: { estado: 'Por pipa', titulo: '20 Camiones cisterna', lineas: [''] },
+  esenciales: { estado: 'Reciben agua', titulo: 'Servicios esenciales', lineas: ['hospitales, el CERESO y el Poder Judicial'] },
 };
 
 export const CONSEJOS = [
