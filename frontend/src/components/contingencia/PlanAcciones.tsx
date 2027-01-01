@@ -9,6 +9,8 @@ import { CONTINGENCIA, pastillaTituloSx } from './estilo';
 
 const ICONOS = { redistribuir: AltRouteIcon, operacion: BuildIcon, pipas: LocalShippingIcon, pozos: PlumbingIcon };
 
+// Fuera de la página de momento: las medidas siguen cambiando. Se conserva para volver a colocarla en
+// routes/contingencia-hidrica.tsx; antes hay que actualizar ACCIONES con lo que quede definido.
 export default function PlanAcciones() {
   return (
     <Box component="section" aria-labelledby="plan-titulo">

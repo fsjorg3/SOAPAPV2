@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { COLONIAS_CON_AJUSTE, COLONIAS_DIRECTAS } from '../../src/config/contingencia/colonias.ts';
-import { CIFRAS, DIAGRAMA, FAMILIAS_DIRECTAS } from '../../src/config/contingencia/index.ts';
+import { DIAGRAMA, FAMILIAS_DIRECTAS } from '../../src/config/contingencia/index.ts';
 import { llevaFranja, URL_WHATSAPP_PIPAS } from '../../src/config/contingencia/enlaces.ts';
 import { buscarColonias, COLONIAS, contarPorTipo, normalizar } from '../../src/utils/contingencia.ts';
 
@@ -11,7 +11,6 @@ const nombres = (consulta, tipo) => buscarColonias(consulta, tipo).map((c) => c.
 test('77 colonias directas que suman las 53,590 familias publicadas', () => {
   assert.equal(COLONIAS_DIRECTAS.length, 77);
   assert.equal(FAMILIAS_DIRECTAS, 53590);
-  assert.deepEqual(CIFRAS.slice(0, 3).map((c) => c.valor), ['53,590', '77', '232']);
 });
 
 test('232 colonias con ajuste, con los conteos de cada lámina', () => {

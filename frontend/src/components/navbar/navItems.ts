@@ -159,3 +159,40 @@ export const esGrupoActivo = (grupo: NavGroupItem, pathname: string) =>
       itemsVisibles(columna).some((item) => item.ruta && coincideRuta(pathname, item.ruta)) ||
       (columna.verTodo !== undefined && coincideRuta(pathname, columna.verTodo.ruta))
   );
+
+export interface GrupoMapaSitio {
+  titulo: string;
+  enlaces: { texto: string; ruta: string }[];
+}
+
+// Mapa del sitio del footer, derivado del menú: una ruta nueva en navbarItems cae sola en su grupo.
+//   - Grupo con varias columnas: un bloque por columna (Programas, Trámites). Con una sola, lleva el nombre del grupo.
+//   - Columna con página índice (Comités): solo el enlace a esa página, no uno por item.
+//   - Enlaces sueltos (Contacto): al final del último bloque. Inicio va en el logotipo.
+// Solo destinos internos: los externos (PNT) tienen su propio enlace al pie.
+function armarMapaSitio(items: NavItem[]): GrupoMapaSitio[] {
+  const mapa: GrupoMapaSitio[] = [];
+  for (const item of items) {
+    if (!item.columnas) {
+      if (item.ruta !== "/") mapa.at(-1)?.enlaces.push({ texto: item.texto, ruta: item.ruta });
+      continue;
+    }
+    const bloques: GrupoMapaSitio[] = [];
+    const indices: GrupoMapaSitio["enlaces"] = [];
+    for (const columna of columnasVisibles(item)) {
+      if (columna.verTodo) {
+        indices.push({ texto: columna.titulo, ruta: columna.verTodo.ruta });
+        continue;
+      }
+      const enlaces = itemsVisibles(columna).flatMap(({ texto, ruta }) => (ruta ? [{ texto, ruta }] : []));
+      if (enlaces.length > 0) bloques.push({ titulo: columna.titulo, enlaces });
+    }
+    if (bloques.length === 0) bloques.push({ titulo: item.texto, enlaces: [] });
+    if (bloques.length === 1) bloques[0].titulo = item.texto;
+    bloques[bloques.length - 1].enlaces.push(...indices);
+    mapa.push(...bloques.filter(({ enlaces }) => enlaces.length > 0));
+  }
+  return mapa;
+}
+
+export const mapaSitio = armarMapaSitio(navbarItems);

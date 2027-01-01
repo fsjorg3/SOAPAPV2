@@ -19,20 +19,15 @@ export const REQUISITOS_PIPA = [
 
 export const FAMILIAS_DIRECTAS = COLONIAS_DIRECTAS.reduce((total, colonia) => total + colonia.familias, 0);
 
-export interface Cifra {
-  valor: string;
-  texto: string;
-}
+// Video de "¿Por qué hay ajustes en el servicio?". Enlaces de YouTube; vacío = se muestra el recuadro de espera.
+// vertical (9:16) es para teléfonos: si falta, ahí también se usa el horizontal (16:9).
+export const VIDEO_CONTEXTO = {
+  horizontal: '',
+  vertical: '',
+};
 
-export const CIFRAS: Cifra[] = [
-  { valor: FAMILIAS_DIRECTAS.toLocaleString('es-MX'), texto: 'familias con afectación directa' },
-  { valor: String(COLONIAS_DIRECTAS.length), texto: 'colonias con afectación directa' },
-  { valor: String(COLONIAS_CON_AJUSTE.length), texto: 'colonias con ajustes en su servicio' },
-  // Fuente: Agua de Puebla.
-  { valor: '25.9 millones', texto: 'de litros diarios que se han dejado de suministrar' },
-];
-
-// Sección "¿Por qué hay ajustes en el servicio?". **negritas** dentro de los textos.
+// PORQUE y DIAGRAMA están fuera de la página: los reemplaza el video. Se conservan como base de su guion.
+// **negritas** dentro de los textos.
 export const PORQUE = {
   causa:
     'A mediados de diciembre, habitantes de Nealtican y Santa María Acuexcomac cerraron los pozos que abastecen a parte de la zona metropolitana, por su desacuerdo con la vigencia y las condiciones de la extracción de agua. El diálogo continúa y la próxima mesa está prevista para el **7 de enero de 2027**.',
@@ -70,13 +65,6 @@ export const DIAGRAMA: Record<'pozos' | 'ceden' | 'red' | 'directas' | 'pipas' |
   pipas: { estado: 'Por pipa', titulo: '20 Camiones cisterna', lineas: [''] },
   esenciales: { estado: 'Reciben agua', titulo: 'Servicios esenciales', lineas: ['hospitales, el CERESO y el Poder Judicial'] },
 };
-
-export const CONSEJOS = [
-  { icono: 'consumo', texto: 'Prioriza el agua para beber, cocinar y la higiene personal.' },
-  { icono: 'reutilizar', texto: 'Reutiliza el agua en la limpieza del hogar y los sanitarios.' },
-  { icono: 'evitar', texto: 'Evita regar jardines y lavar autos o banquetas con manguera.' },
-  { icono: 'fuga', texto: 'Reporta las fugas en la vía pública.', enlace: { texto: 'Ver teléfonos de contacto', ruta: '/contacto' } },
-] as const;
 
 export interface AccionPlan {
   titulo: string;

@@ -94,6 +94,7 @@ function Nodo({ id, variante }: { id: keyof typeof DIAGRAMA; variante: keyof typ
   );
 }
 
+// Fuera de la página: lo reemplaza el video de PorQueAjustes. Se conserva como base de su guion.
 export default function DiagramaRedistribucion() {
   const [animado, setAnimado] = useState(true);
 

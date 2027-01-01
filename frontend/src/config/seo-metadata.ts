@@ -53,7 +53,7 @@ export const seoMetadata = {
   },
   contingenciaHidrica: {
     title: 'Contingencia hídrica | SOAPAP',
-    description: 'Consulta si tu colonia tiene ajustes en el servicio de agua, cómo solicitar una pipa por WhatsApp y las acciones del plan de contingencia del SOAPAP.',
+    description: 'Consulta si tu colonia tiene ajustes en el servicio de agua, por qué cambió y cómo solicitar una pipa por WhatsApp durante la contingencia.',
   },
   regularizate2026: {
     title: 'Regularízate 2026 | SOAPAP',
